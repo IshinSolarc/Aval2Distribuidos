@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nome": "Notebook Gamer Pro 15",
+    "descricao": "Intel Core i7, 16GB RAM, SSD 512GB, RTX 4060",
+    "preco": 5499.90,
+    "estoque": 10,
+    "categoria": "Informatica"
+  },
+  {
+    "id": 2,
+    "nome": "Monitor Ultrawide 29 LED",
+    "descricao": "Resolucao Full HD 2560x1080, IPS, 75Hz",
+    "preco": 1299.00,
+    "estoque": 15,
+    "categoria": "Monitores"
+  },
+  {
+    "id": 3,
+    "nome": "Teclado Mecanico RGB",
+    "descricao": "Switch Brown, ABNT2, construcao em aluminio",
+    "preco": 349.90,
+    "estoque": 25,
+    "categoria": "Perifericos"
+  },
+  {
+    "id": 4,
+    "nome": "Mouse Sem Fio Ergonomico",
+    "descricao": "Sensor optico 16000 DPI, bateria recarregavel",
+    "preco": 229.50,
+    "estoque": 30,
+    "categoria": "Perifericos"
+  },
+  {
+    "id": 5,
+    "nome": "Headset Surround 7.1",
+    "descricao": "Microfone com cancelamento de ruido, USB",
+    "preco": 419.00,
+    "estoque": 20,
+    "categoria": "Audio"
+  },
+  {
+    "id": 6,
+    "nome": "SSD NVMe 1TB",
+    "descricao": "Leitura 3500MB/s, gravacao 3000MB/s, M.2 2280",
+    "preco": 459.90,
+    "estoque": 18,
+    "categoria": "Armazenamento"
+  }
+]

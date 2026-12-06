@@ -1,0 +1,44 @@
+[
+  {
+    "cep": "85902-490",
+    "logradouro": "Rua Cristo Rei",
+    "bairro": "Vila Becker",
+    "cidade": "Toledo",
+    "uf": "PR"
+  },
+  {
+    "cep": "85900-000",
+    "logradouro": "Avenida Tiradentes",
+    "bairro": "Centro",
+    "cidade": "Toledo",
+    "uf": "PR"
+  },
+  {
+    "cep": "85801-010",
+    "logradouro": "Avenida Brasil",
+    "bairro": "Centro",
+    "cidade": "Cascavel",
+    "uf": "PR"
+  },
+  {
+    "cep": "80010-000",
+    "logradouro": "Rua XV de Novembro",
+    "bairro": "Centro",
+    "cidade": "Curitiba",
+    "uf": "PR"
+  },
+  {
+    "cep": "01310-100",
+    "logradouro": "Avenida Paulista",
+    "bairro": "Bela Vista",
+    "cidade": "Sao Paulo",
+    "uf": "SP"
+  },
+  {
+    "cep": "20040-002",
+    "logradouro": "Avenida Rio Branco",
+    "bairro": "Centro",
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ"
+  }
+]

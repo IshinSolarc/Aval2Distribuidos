@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja Web Legado - E-Commerce</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f5f9;
+      color: #1f2937;
+      padding: 24px;
+    }
+    header {
+      max-width: 1200px;
+      margin: 0 auto 24px auto;
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 1.5rem; }
+    header span { font-size: 0.9rem; opacity: 0.9; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      color: #111827;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .produto {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .produto h3 { font-size: 1rem; color: #1f2937; }
+    .produto p { font-size: 0.85rem; color: #6b7280; }
+    .produto .preco { font-size: 1.05rem; font-weight: 700; color: #059669; }
+    .produto .estoque { font-size: 0.8rem; color: #4b5563; }
+    button {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    button:hover { background: #1d4ed8; }
+    button.secundario { background: #6b7280; }
+    button.secundario:hover { background: #4b5563; }
+    button.perigo { background: #dc2626; }
+    button.perigo:hover { background: #b91c1c; }
+    button.pequeno { padding: 4px 10px; font-size: 0.8rem; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .row { display: flex; gap: 10px; }
+    .row > * { flex: 1; }
+    .cep-row { display: flex; gap: 8px; }
+    .cep-row input { flex: 1; }
+    .carrinho-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.9rem;
+    }
+    .total {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 10px;
+      text-align: right;
+    }
+    .alerta {
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .alerta.sucesso { background: #d1fae5; color: #065f46; display: block; }
+    .alerta.erro { background: #fee2e2; color: #991b1b; display: block; }
+    .full-width { max-width: 1200px; margin: 0 auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge.PENDENTE { background: #fef3c7; color: #92400e; }
+    .badge.CONCLUIDA { background: #d1fae5; color: #065f46; }
+    .badge.ERRO_PAGAMENTO { background: #fee2e2; color: #991b1b; }
+    .dica { font-size: 0.78rem; color: #6b7280; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Loja Web Legado</h1>
+      <span>Integracao com Event Stream (MongoDB) e RabbitMQ</span>
+    </div>
+    <button class="secundario" onclick="atualizarTudo()">Atualizar Dados</button>
+  </header>
+
+  <div class="container">
+    <div>
+      <div class="card">
+        <h2>
+          Catalogo de Produtos
+          <button class="pequeno secundario" onclick="carregarProdutos()">Recarregar</button>
+        </h2>
+        <div id="produtos-grid" class="produtos-grid"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Carrinho</h2>
+        <div id="carrinho-lista">Nenhum produto selecionado.</div>
+        <div id="carrinho-total" class="total">Total: R$ 0.00</div>
+      </div>
+
+      <div class="card">
+        <h2>Finalizar Compra</h2>
+        <div id="alerta" class="alerta"></div>
+        <form id="form-compra" onsubmit="confirmarCompra(event)">
+          <div class="row">
+            <div class="form-group">
+              <label for="cliente">Nome</label>
+              <input id="cliente" required value="Joao Silva">
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input id="email" type="email" required value="joao.silva@email.com">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cep">CEP</label>
+            <div class="cep-row">
+              <input id="cep" placeholder="85902-490" required>
+              <button type="button" onclick="buscarCep()">Buscar CEP</button>
+            </div>
+            <div class="dica">CEPs disponiveis: 85902-490, 85900-000, 85801-010, 80010-000, 01310-100, 20040-002</div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="logradouro">Logradouro</label>
+              <input id="logradouro" required>
+            </div>
+            <div class="form-group" style="max-width: 110px;">
+              <label for="numero">Numero</label>
+              <input id="numero" required value="123">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="bairro">Bairro</label>
+              <input id="bairro" required>
+            </div>
+            <div class="form-group">
+              <label for="cidade">Cidade</label>
+              <input id="cidade" required>
+            </div>
+            <div class="form-group" style="max-width: 70px;">
+              <label for="uf">UF</label>
+              <input id="uf" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="cartao">Numero do Cartao</label>
+              <input id="cartao" required value="4111-1111-1111-1111">
+            </div>
+            <div class="form-group">
+              <label for="valor_pagamento">Valor do Pagamento (R$)</label>
+              <input id="valor_pagamento" type="number" step="0.01" required>
+              <div class="dica">Informe um valor negativo para simular erro na DLQ.</div>
+            </div>
+          </div>
+
+          <button type="submit" style="width: 100%;">Confirmar Compra</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="full-width">
+    <div class="card">
+      <h2>
+        Compras Registradas no MongoDB
+        <button class="pequeno secundario" onclick="carregarCompras()">Atualizar Status</button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Itens</th>
+            <th>Valor Pago</th>
+            <th>Status</th>
+            <th>Detalhe</th>
+          </tr>
+        </thead>
+        <tbody id="compras-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let produtos = [];
+    let carrinho = [];
+
+    function mostrarAlerta(mensagem, tipo) {
+      const el = document.getElementById("alerta");
+      el.textContent = mensagem;
+      el.className = "alerta " + tipo;
+    }
+
+    async function carregarProdutos() {
+      const res = await fetch("/api/produtos");
+      produtos = await res.json();
+      const grid = document.getElementById("produtos-grid");
+      grid.innerHTML = "";
+      produtos.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "produto";
+        div.innerHTML = `
+          <div>
+            <h3>${p.nome}</h3>
+            <p>${p.descricao || ""}</p>
+          </div>
+          <div>
+            <div class="preco">R$ ${Number(p.preco).toFixed(2)}</div>
+            <div class="estoque">Estoque: ${p.estoque}</div>
+            <button style="margin-top: 8px; width: 100%;" onclick="adicionarCarrinho(${p.id})">Adicionar</button>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function adicionarCarrinho(produtoId) {
+      const produto = produtos.find((p) => p.id === produtoId);
+      if (!produto) return;
+      const existente = carrinho.find((item) => item.produto_id === produtoId);
+      if (existente) {
+        existente.quantidade += 1;
+      } else {
+        carrinho.push({
+          produto_id: produto.id,
+          nome: produto.nome,
+          preco: Number(produto.preco),
+          quantidade: 1
+        });
+      }
+      renderizarCarrinho();
+    }
+
+    function removerCarrinho(produtoId) {
+      carrinho = carrinho.filter((item) => item.produto_id !== produtoId);
+      renderizarCarrinho();
+    }
+
+    function renderizarCarrinho() {
+      const lista = document.getElementById("carrinho-lista");
+      const totalEl = document.getElementById("carrinho-total");
+      const valorInput = document.getElementById("valor_pagamento");
+
+      if (carrinho.length === 0) {
+        lista.textContent = "Nenhum produto selecionado.";
+        totalEl.textContent = "Total: R$ 0.00";
+        valorInput.value = "";
+        return;
+      }
+
+      lista.innerHTML = "";
+      let total = 0;
+      carrinho.forEach((item) => {
+        const subtotal = item.preco * item.quantidade;
+        total += subtotal;
+        const row = document.createElement("div");
+        row.className = "carrinho-item";
+        row.innerHTML = `
+          <span>${item.nome} (x${item.quantidade}) - R$ ${subtotal.toFixed(2)}</span>
+          <button class="pequeno perigo" onclick="removerCarrinho(${item.produto_id})">Remover</button>
+        `;
+        lista.appendChild(row);
+      });
+
+      totalEl.textContent = "Total: R$ " + total.toFixed(2);
+      valorInput.value = total.toFixed(2);
+    }
+
+    async function buscarCep() {
+      const cep = document.getElementById("cep").value.trim();
+      if (!cep) return;
+      const res = await fetch("/api/cep/" + encodeURIComponent(cep));
+      const data = await res.json();
+      if (!res.ok) {
+        mostrarAlerta(data.erro || "CEP nao encontrado", "erro");
+        return;
+      }
+      document.getElementById("logradouro").value = data.logradouro || "";
+      document.getElementById("bairro").value = data.bairro || "";
+      document.getElementById("cidade").value = data.cidade || "";
+      document.getElementById("uf").value = data.uf || "";
+      mostrarAlerta("Endereco preenchido automaticamente.", "sucesso");
+    }
+
+    async function confirmarCompra(event) {
+      event.preventDefault();
+      if (carrinho.length === 0) {
+        mostrarAlerta("Adicione pelo menos um produto ao carrinho.", "erro");
+        return;
+      }
+
+      const payload = {
+        cliente: document.getElementById("cliente").value,
+        email: document.getElementById("email").value,
+        endereco: {
+          cep: document.getElementById("cep").value,
+          logradouro: document.getElementById("logradouro").value,
+          numero: document.getElementById("numero").value,
+          bairro: document.getElementById("bairro").value,
+          cidade: document.getElementById("cidade").value,
+          uf: document.getElementById("uf").value
+        },
+        dados_pagamento: {
+          cartao: document.getElementById("cartao").value
+        },
+        valor_pagamento: parseFloat(document.getElementById("valor_pagamento").value),
+        itens: carrinho
+      };
+
+      const res = await fetch("/api/compras", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        mostrarAlerta(data.erro || "Erro ao registrar compra", "erro");
+        return;
+      }
+
+      mostrarAlerta("Compra #" + data._id + " registrada com sucesso.", "sucesso");
+      carrinho = [];
+      renderizarCarrinho();
+      await carregarCompras();
+      setTimeout(atualizarTudo, 1500);
+    }
+
+    async function carregarCompras() {
+      const res = await fetch("/api/compras");
+      const compras = await res.json();
+      const tbody = document.getElementById("compras-tbody");
+      tbody.innerHTML = "";
+      compras.forEach((c) => {
+        const itensTexto = (c.itens || []).map((i) => `${i.nome} (x${i.quantidade})`).join(", ");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${c._id}</td>
+          <td>${c.cliente}<br><small>${c.email}</small></td>
+          <td>${itensTexto}</td>
+          <td>R$ ${Number(c.valor_pagamento).toFixed(2)}</td>
+          <td><span class="badge ${c.status}">${c.status}</span></td>
+          <td>${c.detalhe_status || ""}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function atualizarTudo() {
+      await Promise.all([carregarProdutos(), carregarCompras()]);
+    }
+
+    atualizarTudo();
+    setInterval(carregarCompras, 3000);
+  </script>
+</body>
+</html>
